@@ -1,0 +1,66 @@
+@use '../../styles/colors' as *;
+
+.section {
+  padding: 5rem 0;
+  background: $color-bg-deep;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-neon;
+}
+
+.line {
+  width: 24px;
+  height: 2px;
+  background: $color-neon;
+  border-radius: 1px;
+}
+
+.title {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: $color-text-primary;
+
+  em {
+    font-style: normal;
+    color: $color-neon;
+  }
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: $color-text-secondary;
+  max-width: 480px;
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

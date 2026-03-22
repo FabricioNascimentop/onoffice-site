@@ -1,0 +1,217 @@
+@use '../../styles/colors' as *;
+
+// ---- Container principal ----
+.wrapper {
+  width: 100%;
+  background: rgba(26, 38, 32, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $color-border-strong;
+  border-radius: var(--radius-xl);
+  overflow: visible;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(109,255,26,0.08);
+}
+
+// ---- Linha de campos ----
+.fields {
+  display: flex;
+  flex-direction: column;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: stretch;
+  }
+}
+
+// ---- Campo individual ----
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  flex: 1;
+  cursor: pointer;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(255,255,255,0.03);
+  }
+
+  // Divisor vertical entre campos (desktop)
+  + .field {
+    border-top: 1px solid $color-border;
+
+    @media (min-width: 768px) {
+      border-top: none;
+      border-left: 1px solid $color-border;
+    }
+  }
+
+  // Não arredondar cantos intermediários no desktop
+  @media (min-width: 768px) {
+    &:first-child { border-radius: var(--radius-xl) 0 0 0; }
+    &:last-child  { border-radius: 0; }
+  }
+}
+
+.fieldIcon {
+  color: $color-neon;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.fieldBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.fieldLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.fieldInput {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: $color-text-primary;
+  font-family: var(--font-sans);
+  width: 100%;
+
+  &::placeholder {
+    color: $color-text-muted;
+    font-weight: 400;
+  }
+
+  // Garante que date inputs fiquem no esquema de cores escuro
+  &[type='date'] {
+    color-scheme: dark;
+  }
+}
+
+// ---- Dropdown de preço ----
+.priceDropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: 280px;
+  background: $color-surface-raised;
+  border: 1px solid $color-border-strong;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  z-index: 50;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.priceInput {
+  background: $color-input-bg;
+  border: 1px solid $color-input-border;
+  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.75rem;
+  color: $color-text-primary;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  width: 100px;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &:focus { border-color: $color-input-focus; }
+}
+
+.priceSep {
+  color: $color-text-muted;
+  font-size: 0.85rem;
+}
+
+.rangeTrack {
+  position: relative;
+  height: 4px;
+  background: $color-border;
+  border-radius: 2px;
+
+  .rangeFill {
+    position: absolute;
+    height: 100%;
+    background: $color-neon;
+    border-radius: 2px;
+    pointer-events: none;
+  }
+}
+
+.rangeInput {
+  width: 100%;
+  margin-top: 0.5rem;
+  accent-color: $color-neon;
+  cursor: pointer;
+}
+
+// ---- Botão de busca ----
+.searchRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid $color-border;
+
+  @media (min-width: 768px) {
+    padding: 0.65rem;
+    border-top: none;
+    border-left: 1px solid $color-border;
+    flex-shrink: 0;
+  }
+}
+
+.searchBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 1.6rem;
+  border-radius: var(--radius-lg);
+  background: $color-neon;
+  color: $color-bg-base;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  white-space: nowrap;
+  width: 100%;
+  justify-content: center;
+
+  @media (min-width: 768px) {
+    width: auto;
+  }
+
+  &:hover {
+    background: $color-neon-hover;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(109, 255, 26, 0.35);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: none;
+  }
+}
+
+.searchBtnIcon {
+  flex-shrink: 0;
+}

@@ -1,0 +1,171 @@
+@use '../../styles/colors' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(17, 22, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid $color-border;
+  transition: background 0.3s ease;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  padding: 0 1.25rem;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  @media (min-width: 768px) {
+    padding: 0 2rem;
+    height: 72px;
+  }
+}
+
+// ---- Logo ----
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.logoIcon {
+  width: 28px;
+  height: 28px;
+  color: $color-neon;
+
+  @media (min-width: 768px) {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+.logoText {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: $color-text-primary;
+
+  span {
+    color: $color-neon;
+  }
+
+  @media (min-width: 768px) {
+    font-size: 1.25rem;
+  }
+}
+
+// ---- Nav ----
+.nav {
+  display: none;
+  align-items: center;
+  gap: 0.25rem;
+
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
+
+.navBtn {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  transition: color 0.2s ease, background 0.2s ease;
+
+  &:hover {
+    color: $color-text-primary;
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+// ---- CTA ----
+.ctaBtn {
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  background: $color-neon;
+  color: $color-bg-base;
+  transition: background 0.2s ease, transform 0.15s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background: $color-neon-hover;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+// ---- Mobile menu button ----
+.menuBtn {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+
+  span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: $color-text-primary;
+    border-radius: 2px;
+    transition: all 0.3s ease;
+  }
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+// ---- Mobile nav drawer ----
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid $color-border;
+  background: rgba(17, 22, 20, 0.97);
+
+  @media (min-width: 768px) {
+    display: none;
+  }
+}
+
+.mobileNavBtn {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: $color-text-secondary;
+  text-align: left;
+  transition: color 0.2s, background 0.2s;
+
+  &:hover {
+    color: $color-text-primary;
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.mobileCta {
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: $color-neon;
+  color: $color-bg-base;
+  text-align: center;
+}

@@ -1,0 +1,292 @@
+@use '../../styles/colors' as *;
+
+// ============================================================
+// SEÇÃO 1 — O QUE É / VANTAGENS / RISCOS
+// ============================================================
+
+.section {
+  background: $color-bg-base;
+  padding: 5rem 0;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid $color-border;
+}
+
+// Detalhe geométrico de fundo
+.bgShape {
+  position: absolute;
+  top: -8%;
+  right: -4%;
+  width: 40%;
+  height: 80%;
+  background: $color-forest-dark;
+  clip-path: polygon(100% 0, 100% 100%, 0 0);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+// ---- Eyebrow / título central ----
+.topHeader {
+  text-align: center;
+  margin-bottom: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-neon;
+}
+
+.eyebrowLine {
+  width: 18px;
+  height: 2px;
+  background: $color-neon;
+  border-radius: 1px;
+}
+
+.title {
+  font-size: clamp(1.75rem, 5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: $color-text-primary;
+  line-height: 1.1;
+
+  em {
+    font-style: normal;
+    color: $color-neon;
+  }
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: $color-text-secondary;
+  max-width: 520px;
+  line-height: 1.7;
+}
+
+// ---- Definição: o que é ----
+.definition {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 4rem;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    gap: 2.5rem;
+  }
+}
+
+.defIcon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  background: $color-neon-muted;
+  border: 1px solid $color-border-strong;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-neon;
+  font-size: 2rem;
+}
+
+.defText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.defTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $color-text-primary;
+}
+
+.defBody {
+  font-size: 0.9rem;
+  color: $color-text-secondary;
+  line-height: 1.75;
+
+  strong { color: $color-text-primary; font-weight: 600; }
+}
+
+// ---- Vantagens ----
+.advantagesBlock {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 3.5rem;
+}
+
+.blockTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-neon;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 2px;
+    background: $color-neon;
+    border-radius: 1px;
+  }
+}
+
+.advantagesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.advantageCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: var(--radius-md);
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+
+  &:hover {
+    border-color: $color-border-strong;
+    background: $color-surface-raised;
+    transform: translateY(-2px);
+  }
+}
+
+.advIcon {
+  font-size: 1.4rem;
+}
+
+.advTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $color-text-primary;
+  line-height: 1.3;
+}
+
+.advDesc {
+  font-size: 0.8rem;
+  color: $color-text-muted;
+  line-height: 1.6;
+}
+
+// ---- Riscos ----
+.risksBlock {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 80, 80, 0.04);
+  border: 1px solid rgba(255, 80, 80, 0.12);
+  border-radius: var(--radius-xl);
+  padding: 2rem 1.5rem;
+}
+
+.risksHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.risksIconWrap {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  background: rgba(255,80,80,0.1);
+  border: 1px solid rgba(255,80,80,0.2);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.risksTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ff8080;
+}
+
+.risksGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.riskItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: $color-text-secondary;
+  line-height: 1.5;
+}
+
+.riskBullet {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background: rgba(255,80,80,0.12);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #ff8080;
+  font-weight: 800;
+  margin-top: 1px;
+}
+
+.risksCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-md);
+  background: $color-neon;
+  color: $color-bg-base;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+
+  &:hover {
+    background: $color-neon-hover;
+    transform: translateY(-1px);
+  }
+}

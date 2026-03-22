@@ -1,0 +1,989 @@
+@use '../../styles/colors' as *;
+
+// ============================================================
+// LAYOUT
+// ============================================================
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-base;
+  color: $color-text-primary;
+  padding-top: 64px; // header height
+
+  @media (min-width: 768px) {
+    padding-top: 72px;
+  }
+}
+
+// Breadcrumb
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.25rem;
+  font-size: 0.78rem;
+  color: $color-text-muted;
+  border-bottom: 1px solid $color-border;
+  background: $color-bg-deep;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  a {
+    color: $color-text-muted;
+    transition: color 0.2s;
+    &:hover { color: $color-neon; }
+  }
+
+  span { color: $color-text-secondary; }
+}
+
+.breadSep { opacity: 0.4; }
+
+// Seção principal: slider + info
+.main {
+  display: flex;
+  flex-direction: column;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @media (min-width: 1024px) {
+    flex-direction: row;
+    min-height: calc(100vh - 72px - 44px); // minus header + breadcrumb
+  }
+}
+
+// ============================================================
+// SLIDER — lado esquerdo
+// ============================================================
+
+.sliderCol {
+  width: 100%;
+  position: relative;
+  background: $color-surface;
+
+  @media (min-width: 1024px) {
+    width: 55%;
+    position: sticky;
+    top: 72px;
+    height: calc(100vh - 72px);
+    flex-shrink: 0;
+  }
+}
+
+.sliderTrack {
+  width: 100%;
+  height: 260px;
+  position: relative;
+  overflow: hidden;
+
+  @media (min-width: 640px)  { height: 360px; }
+  @media (min-width: 1024px) { height: calc(100vh - 72px - 90px); } // minus header + thumbnails
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  opacity: 0;
+  transform: scale(1.03);
+
+  &.active {
+    opacity: 1;
+    transform: scale(1);
+    z-index: 1;
+  }
+}
+
+.slideBg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Overlay gradiente sobre o slide
+.slideOverlay {
+  position: absolute;
+  inset: 0;
+  background: $gradient-card-image;
+  z-index: 2;
+  pointer-events: none;
+}
+
+// Badge dentro do slider
+.slideBadge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: $color-gold;
+  color: $color-bg-base;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  box-shadow: 0 2px 12px rgba(245,197,24,0.35);
+}
+
+// Capacity badge
+.capacityBadge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(17, 22, 20, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid $color-border;
+  color: $color-text-secondary;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+
+  em {
+    font-style: normal;
+    color: $color-neon;
+    font-weight: 800;
+  }
+}
+
+// Setas de navegação
+.sliderArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(17,22,20,0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid $color-border;
+  color: $color-text-primary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+
+  &:hover {
+    background: rgba(109,255,26,0.15);
+    border-color: $color-border-strong;
+  }
+
+  &.prev { left: 0.75rem; }
+  &.next { right: 0.75rem; }
+}
+
+// Dots de navegação
+.sliderDots {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.35);
+  cursor: pointer;
+  transition: background 0.25s, transform 0.25s;
+
+  &.activeDot {
+    background: $color-neon;
+    transform: scale(1.4);
+  }
+}
+
+// Thumbnails
+.thumbnails {
+  display: flex;
+  gap: 0;
+  height: 90px;
+  overflow-x: auto;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.thumb {
+  flex-shrink: 0;
+  flex: 1;
+  min-width: 80px;
+  cursor: pointer;
+  border: none;
+  border-top: 3px solid transparent;
+  transition: border-color 0.2s, opacity 0.2s;
+  display: flex;
+  align-items: flex-end;
+  padding: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.6);
+  opacity: 0.65;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.8);
+  background-size: cover;
+  background-position: center;
+
+  &:hover { opacity: 0.85; }
+
+  &.activeThumb {
+    border-top-color: $color-neon;
+    opacity: 1;
+    color: $color-text-primary;
+  }
+}
+
+// ============================================================
+// INFO — lado direito
+// ============================================================
+
+.infoCol {
+  flex: 1;
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+
+  @media (min-width: 768px) {
+    padding: 2rem 2.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding: 2.5rem 3rem;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+
+    // Scrollbar sutil
+    &::-webkit-scrollbar { width: 4px; }
+    &::-webkit-scrollbar-track { background: transparent; }
+    &::-webkit-scrollbar-thumb { background: $color-border; border-radius: 2px; }
+  }
+}
+
+// ---- Topo: headline + rating ----
+.infoHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.roomType {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-neon;
+}
+
+.roomTypeLine {
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  background: $color-neon;
+  border-radius: 1px;
+}
+
+.roomTitle {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.headline {
+  font-size: 0.95rem;
+  color: $color-text-secondary;
+  line-height: 1.6;
+}
+
+// Rating row
+.ratingRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.starFilled { color: $color-gold; font-size: 0.9rem; }
+.starEmpty  { color: $color-text-muted; font-size: 0.9rem; }
+
+.ratingVal {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: $color-text-primary;
+}
+
+.ratingCount {
+  font-size: 0.78rem;
+  color: $color-text-muted;
+}
+
+.ratingDivider {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: $color-text-muted;
+}
+
+// Urgência
+.urgency {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: $color-neon;
+  font-weight: 600;
+}
+
+.urgencyDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $color-neon;
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+
+// ---- Descrição ----
+.description {
+  font-size: 0.88rem;
+  color: $color-text-secondary;
+  line-height: 1.75;
+}
+
+// ---- Preços ----
+.pricingBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.pricingTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.priceOptions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+}
+
+.priceOption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.85rem 0.5rem;
+  background: $color-price-card-bg;
+  border: 1.5px solid $color-border;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+  text-align: center;
+  position: relative;
+
+  &:hover {
+    border-color: $color-border-strong;
+    background: rgba(109,255,26,0.04);
+  }
+
+  &.selectedPrice {
+    border-color: $color-neon;
+    background: rgba(109,255,26,0.08);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(109,255,26,0.12);
+  }
+}
+
+.priceOptionLabel {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.priceOptionValue {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: $color-neon;
+  letter-spacing: -0.02em;
+}
+
+.priceOptionSub {
+  font-size: 0.65rem;
+  color: $color-text-muted;
+}
+
+.featuredPill {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: $color-gold;
+  color: $color-bg-base;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+// ---- CTAs ----
+.ctaBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ctaPrimary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: $color-neon;
+  color: $color-bg-base;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:hover {
+    background: $color-neon-hover;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(109,255,26,0.35);
+  }
+
+  &:active { transform: translateY(0); box-shadow: none; }
+}
+
+.ctaSecondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: $color-text-secondary;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid $color-border;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  text-decoration: none;
+
+  &:hover {
+    border-color: $color-border-strong;
+    color: $color-text-primary;
+    background: rgba(255,255,255,0.03);
+  }
+}
+
+// ---- Trust badges ----
+.trustRow {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.trustBadge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: $color-text-muted;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid $color-border;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+
+  svg { color: $color-neon; }
+}
+
+// ---- Schedule ----
+.scheduleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.scheduleTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.schedulePills {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.schedulePill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid $color-border;
+  background: $color-surface;
+
+  &.morning { color: #fcd34d; }
+  &.afternoon { color: $color-text-secondary; }
+  &.night  { color: #818cf8; }
+}
+
+// ---- Amenities ----
+.amenitiesBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.amenitiesTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.amenitiesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 0.75rem;
+
+  @media (min-width: 480px) {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.amenityItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: $color-text-secondary;
+  line-height: 1.4;
+
+  &::before {
+    content: '✓';
+    color: $color-neon;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+}
+
+// ---- Address ----
+.addressBlock {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: var(--radius-md);
+}
+
+.addressIcon { color: $color-neon; flex-shrink: 0; }
+
+.addressText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.addressMain {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.addressSub {
+  font-size: 0.75rem;
+  color: $color-text-muted;
+}
+
+// ============================================================
+// SEÇÃO DE AVALIAÇÕES
+// ============================================================
+
+.reviewsSection {
+  background: $color-bg-deep;
+  padding: 3.5rem 1.25rem;
+  border-top: 1px solid $color-border;
+
+  @media (min-width: 768px) {
+    padding: 4rem 2rem;
+  }
+}
+
+.reviewsInner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.sectionEyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-neon;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 2px;
+    background: $color-neon;
+    border-radius: 1px;
+  }
+}
+
+.sectionTitle {
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+
+  em {
+    font-style: normal;
+    color: $color-neon;
+  }
+}
+
+// Score agregado
+.ratingAggregate {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: var(--radius-lg);
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.ratingBig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  flex-shrink: 0;
+}
+
+.ratingBigNum {
+  font-size: 2.8rem;
+  font-weight: 800;
+  color: $color-neon;
+  line-height: 1;
+}
+
+.ratingBigLabel {
+  font-size: 0.72rem;
+  color: $color-text-muted;
+}
+
+.ratingBreakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+  min-width: 180px;
+}
+
+.ratingBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ratingBarLabel {
+  font-size: 0.72rem;
+  color: $color-text-muted;
+  min-width: 14px;
+  text-align: right;
+}
+
+.ratingBarTrack {
+  flex: 1;
+  height: 4px;
+  background: $color-border;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.ratingBarFill {
+  height: 100%;
+  background: $color-neon;
+  border-radius: 2px;
+}
+
+// Cards de avaliação
+.reviewsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.reviewCard {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: $color-border-strong; }
+}
+
+.reviewHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.reviewAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: $color-neon-muted;
+  border: 1px solid $color-border-strong;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: $color-neon;
+  flex-shrink: 0;
+}
+
+.reviewMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  flex: 1;
+}
+
+.reviewName {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $color-text-primary;
+}
+
+.reviewRole {
+  font-size: 0.72rem;
+  color: $color-text-muted;
+}
+
+.reviewStars {
+  font-size: 0.75rem;
+  color: $color-gold;
+}
+
+.reviewText {
+  font-size: 0.82rem;
+  color: $color-text-secondary;
+  line-height: 1.65;
+  font-style: italic;
+
+  &::before { content: '"'; }
+  &::after  { content: '"'; }
+}
+
+// ============================================================
+// FAQ
+// ============================================================
+
+.faqSection {
+  background: $color-bg-base;
+  padding: 3.5rem 1.25rem;
+  border-top: 1px solid $color-border;
+
+  @media (min-width: 768px) {
+    padding: 4rem 2rem;
+  }
+}
+
+.faqInner {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.faqItem {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.2s;
+
+  &:hover { border-color: $color-border-strong; }
+
+  &.open { border-color: $color-border-strong; }
+}
+
+.faqQuestion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: $color-text-primary;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover { color: $color-neon; }
+}
+
+.faqIcon {
+  color: $color-neon;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+
+  .open & { transform: rotate(45deg); }
+}
+
+.faqAnswer {
+  padding: 0 1.25rem 1rem;
+  font-size: 0.85rem;
+  color: $color-text-secondary;
+  line-height: 1.7;
+  border-top: 1px solid $color-border;
+  padding-top: 0.85rem;
+  margin: 0 1.25rem;
+}
+
+// ============================================================
+// CTA FINAL FLUTUANTE (mobile)
+// ============================================================
+
+.stickyCtaBar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  background: rgba(17,22,20,0.95);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid $color-border-strong;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  @media (min-width: 1024px) {
+    display: none; // no desktop a info já fica visível
+  }
+}
+
+.stickyCtaPrice {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.stickyCtaPriceLabel {
+  font-size: 0.65rem;
+  color: $color-text-muted;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stickyCtaPriceValue {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: $color-neon;
+}
+
+.stickyCtaBtn {
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: $color-neon;
+  color: $color-bg-base;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  white-space: nowrap;
+
+  &:hover { background: $color-neon-hover; transform: translateY(-1px); }
+}

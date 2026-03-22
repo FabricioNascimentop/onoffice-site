@@ -1,0 +1,109 @@
+@use '../../styles/colors' as *;
+
+.section {
+  background: $color-bg-deep;
+  padding: 5rem 0;
+  border-top: 1px solid $color-border;
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    left: -5%;
+    width: 40%;
+    height: 65%;
+    background: $color-forest-dark;
+    clip-path: polygon(0 100%, 100% 100%, 0 0);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-neon;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &::before,
+  &::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 2px;
+    background: $color-neon;
+    border-radius: 1px;
+  }
+}
+
+.title {
+  font-size: clamp(1.75rem, 5vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+
+  em {
+    font-style: normal;
+    color: $color-neon;
+  }
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: $color-text-secondary;
+  max-width: 500px;
+  line-height: 1.7;
+}
+
+// Grade de cards — padding top para acomodar badge "Mais Popular"
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  padding-top: 1rem; // badge overflow
+  position: relative;
+  z-index: 1;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Nota de rodapé
+.note {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 0.78rem;
+  color: $color-text-muted;
+  position: relative;
+  z-index: 1;
+
+  a {
+    color: $color-neon;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover { color: $color-neon-hover; }
+  }
+}

@@ -1,0 +1,41 @@
+@use '../../styles/colors' as *;
+
+.footer {
+  background: $color-bg-deep;
+  border-top: 1px solid $color-border;
+  padding: 2.5rem 0 1.5rem;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+
+  @media (min-width: 768px) {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: $color-text-primary;
+
+  span { color: $color-neon; }
+}
+
+.address {
+  font-size: 0.8rem;
+  color: $color-text-muted;
+  line-height: 1.6;
+}
+
+.copy {
+  font-size: 0.75rem;
+  color: $color-text-muted;
+}

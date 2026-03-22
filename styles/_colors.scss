@@ -1,0 +1,117 @@
+// =============================================================================
+// ON OFFICE — Paleta de Cores
+// Baseado no guia visual PDF versão 12/2025
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// CORES PRIMÁRIAS — Fundação da identidade visual
+// -----------------------------------------------------------------------------
+
+// Verde neon / lime — cor de destaque principal da marca
+// Usado em preços, destaques, botões primários, ícones de benefícios
+$color-neon:          #6dff1a;
+$color-neon-hover:    #55dd0f; // tom ligeiramente mais escuro para hover
+$color-neon-muted:    rgba(109, 255, 26, 0.12); // fundo suave com transparência
+
+// Verde floresta — cor de apoio geométrico/estrutural
+// Presente nos elementos gráficos triangulares do background do PDF
+$color-forest:        #2e4d2e;
+$color-forest-dark:   #1e3520;
+$color-forest-light:  #3d6b3d;
+
+// -----------------------------------------------------------------------------
+// CORES NEUTRAS ESCURAS — Backgrounds e superfícies
+// -----------------------------------------------------------------------------
+
+// Background base: quase preto com leve toque esverdeado
+$color-bg-base:       #111614;
+
+// Background principal da maioria das páginas
+$color-bg-deep:       #161d19;
+
+// Superfície de cards e painéis — fundo do card branco/claro interno do PDF
+$color-surface:       #1e2921;
+
+// Superfície elevada — card sobre card, modais
+$color-surface-raised:#263229;
+
+// Borda sutil entre elementos
+$color-border:        rgba(255, 255, 255, 0.08);
+$color-border-strong: rgba(109, 255, 26, 0.25);
+
+// -----------------------------------------------------------------------------
+// TEXTO
+// -----------------------------------------------------------------------------
+
+// Texto principal — branco puro para headings e corpo importante
+$color-text-primary:  #ffffff;
+
+// Texto secundário — cinza claro para parágrafos e subtítulos
+$color-text-secondary:#b8c4be;
+
+// Texto terciário / muted — detalhes, labels, placeholders
+$color-text-muted:    #6e8078;
+
+// Texto de destaque verde — "Endereço Fiscal", "Único", preços em verde
+$color-text-accent:   $color-neon;
+
+// -----------------------------------------------------------------------------
+// CORES ESPECIAIS DE STATUS / UI
+// -----------------------------------------------------------------------------
+
+// Badge "Mais Vendido!" — estrela dourada-âmbar
+$color-gold:          #f5c518;
+$color-gold-muted:    rgba(245, 197, 24, 0.15);
+
+// Preço avulso — card cinza escuro
+$color-price-bg:      #1c2a22;
+
+// Preço pacote — fundo preto/muito escuro nos cards de preço do PDF
+$color-price-card-bg: #0d1610;
+
+// Preço em destaque (mais vendido) — fundo preto com borda neon
+$color-price-featured:#0d1610;
+
+// -----------------------------------------------------------------------------
+// TONS DE CARD INTERNO (o card branco/claro do PDF tem fundo escuro real)
+// -----------------------------------------------------------------------------
+
+// O "card branco" do PDF é na verdade um container escuro com foto + conteúdo
+$color-card-bg:       #1a2620;
+$color-card-border:   rgba(255, 255, 255, 0.06);
+
+// -----------------------------------------------------------------------------
+// OVERLAYS E GRADIENTES
+// -----------------------------------------------------------------------------
+
+// Overlay escuro para hero com imagem
+$gradient-hero:       linear-gradient(
+  135deg,
+  rgba(17, 22, 20, 0.92) 0%,
+  rgba(22, 29, 25, 0.75) 60%,
+  rgba(46, 77, 46, 0.40) 100%
+);
+
+// Overlay de imagem em cards
+$gradient-card-image: linear-gradient(
+  to bottom,
+  transparent 40%,
+  rgba(17, 22, 20, 0.95) 100%
+);
+
+// Fundo geométrico sutil — imita os triângulos do PDF
+$gradient-geometric:  linear-gradient(
+  160deg,
+  $color-bg-deep 0%,
+  $color-forest-dark 50%,
+  $color-bg-deep 100%
+);
+
+// -----------------------------------------------------------------------------
+// INTERAÇÕES
+// -----------------------------------------------------------------------------
+
+$color-focus-ring:    rgba(109, 255, 26, 0.40);
+$color-input-bg:      rgba(255, 255, 255, 0.05);
+$color-input-border:  rgba(255, 255, 255, 0.12);
+$color-input-focus:   $color-neon;

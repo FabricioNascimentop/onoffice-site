@@ -1,0 +1,286 @@
+@use '../../styles/colors' as *;
+
+// ---- Card base ----
+.card {
+  display: flex;
+  flex-direction: column;
+  background: $color-card-bg;
+  border: 1px solid $color-card-border;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.45), 0 0 0 1px $color-border-strong;
+    border-color: $color-border-strong;
+  }
+}
+
+// ---- Imagem ----
+.imageWrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: $color-surface;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+
+  .card:hover & {
+    transform: scale(1.04);
+  }
+}
+
+.imageFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $gradient-geometric;
+  color: $color-neon;
+  opacity: 0.5;
+}
+
+// ---- Badge (ex: "Mais Vendido") ----
+.badge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: $color-gold;
+  color: $color-bg-base;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+}
+
+// ---- Capacidade pill ----
+.capacityPill {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(17, 22, 20, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid $color-border;
+  color: $color-text-secondary;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+
+  span {
+    color: $color-neon;
+    font-weight: 700;
+  }
+}
+
+// ---- Corpo do card ----
+.body {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+// ---- Cabeçalho: ícone + título ----
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.typeIcon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-neon-muted;
+  border: 1px solid $color-border-strong;
+  border-radius: var(--radius-sm);
+  color: $color-neon;
+}
+
+.title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  color: $color-text-primary;
+}
+
+// ---- Features (lista de bullets) ----
+.features {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.featureItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: $color-text-secondary;
+  line-height: 1.45;
+
+  &::before {
+    content: '◆';
+    color: $color-neon;
+    font-size: 0.55rem;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  strong {
+    color: $color-text-primary;
+    font-weight: 600;
+  }
+
+  em {
+    font-style: normal;
+    color: $color-neon;
+    font-weight: 700;
+  }
+}
+
+// ---- Preços ----
+.prices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.priceCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.65rem 0.4rem;
+  background: $color-price-card-bg;
+  border: 1px solid $color-border;
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s;
+
+  &.featured {
+    border-color: $color-neon;
+    background: rgba(109, 255, 26, 0.06);
+    position: relative;
+
+    &::after {
+      content: '★ MAIS VENDIDO';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.55rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: $color-gold;
+      white-space: nowrap;
+      background: $color-card-bg;
+      padding: 0 4px;
+    }
+  }
+}
+
+.priceLabel {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.priceValue {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: $color-neon;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.priceSub {
+  font-size: 0.62rem;
+  color: $color-text-muted;
+  text-align: center;
+}
+
+// ---- Benefícios ----
+.benefits {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  padding-top: 0.5rem;
+  border-top: 1px solid $color-border;
+  margin-top: 0.5rem;
+}
+
+.benefitItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 1;
+  min-width: 52px;
+}
+
+.benefitIcon {
+  width: 32px;
+  height: 32px;
+  background: $color-neon;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-bg-base;
+  font-size: 0.8rem;
+}
+
+.benefitLabel {
+  font-size: 0.62rem;
+  color: $color-text-muted;
+  text-align: center;
+  line-height: 1.3;
+}
+
+// ---- CTA ----
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: var(--radius-md);
+  background: $color-neon;
+  color: $color-bg-base;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-top: 0.5rem;
+  transition: background 0.2s, transform 0.15s;
+
+  &:hover {
+    background: $color-neon-hover;
+    transform: translateY(-1px);
+  }
+}
