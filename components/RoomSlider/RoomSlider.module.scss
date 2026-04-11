@@ -1,0 +1,44 @@
+@use '../../styles/colors' as *;
+
+.sliderWrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 1rem 0;
+}
+
+.sliderTrack {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  // Esconde a barra de rolagem (cross-browser)
+  scrollbar-width: none; 
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  
+  // Snap effect para alinhar os cards suavemente
+  scroll-snap-type: x mandatory;
+  
+  // O padding-left cria o efeito "peek" (preview lateral) 
+  // permitindo que o card da esquerda "vaze" um pouco na visualização.
+  padding: 0 10vw; 
+
+  @media (min-width: 1024px) {
+    padding: 0 15vw; // Centraliza mais em telas grandes
+  }
+}
+
+.sliderItem {
+  scroll-snap-align: center;
+  flex: 0 0 auto;
+  width: 85vw; // Ocupa a maior parte da tela, deixando as bordas vazarem
+  max-width: 900px; // Limite máximo para o card não ficar gigante
+  transition: opacity 0.3s ease;
+
+  // Efeito suave para o card que não está no centro (opcional)
+  &:not(:hover) {
+    opacity: 0.95;
+  }
+}

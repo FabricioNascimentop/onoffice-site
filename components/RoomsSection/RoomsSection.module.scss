@@ -1,42 +1,24 @@
 @use '../../styles/colors' as *;
 
 .section {
-  padding: 5rem 0;
-  background: $color-bg-deep;
+  padding: 100px 0;
+  background-color: $color-bg-base;
+  overflow: hidden; // Garante que o slider não crie scroll horizontal na página toda
 }
 
 .header {
   text-align: center;
   margin-bottom: 3rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: $color-neon;
-}
-
-.line {
-  width: 24px;
-  height: 2px;
-  background: $color-neon;
-  border-radius: 1px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .title {
-  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-size: 2.5rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
   color: $color-text-primary;
+  margin: 1rem 0;
 
   em {
     font-style: normal;
@@ -44,23 +26,33 @@
   }
 }
 
-.subtitle {
-  font-size: 1rem;
-  color: $color-text-secondary;
-  max-width: 480px;
-  line-height: 1.65;
+.eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: $color-neon;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+
+  .line {
+    width: 40px;
+    height: 1px;
+    background-color: $color-neon;
+    opacity: 0.5;
+  }
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+.subtitle {
+  color: $color-text-secondary;
+  font-size: 1.1rem;
+}
 
-  @media (min-width: 640px) {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.sliderContainer {
+  margin: 2rem auto;
+  width: 80%;
 
-  @media (min-width: 1024px) {
-    grid-template-columns: repeat(4, 1fr);
-  }
+  // Removemos o limite do container padrão aqui para o Swiper ocupar a tela toda
 }

@@ -1,76 +1,109 @@
 @use '../../styles/colors' as *;
 
-// ---- Card base ----
 .card {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  background: $color-card-bg;
-  border: 1px solid $color-card-border;
-  border-radius: var(--radius-lg);
+  width: 100%;
+  // Proporção horizontal para o Slider
+  aspect-ratio: 16 / 9; 
+  min-height: 420px;
+  background: $color-bg-deep;
+  border: 1px solid $color-border;
+  border-radius: var(--radius-xl);
   overflow: hidden;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 
   &:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 48px rgba(0,0,0,0.45), 0 0 0 1px $color-border-strong;
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 24px 56px rgba(0,0,0,0.6), 0 0 0 1px $color-border-strong;
     border-color: $color-border-strong;
+
+    .mainImage {
+      transform: scale(1.05); // Zoom suave na foto principal
+    }
+  }
+
+  // Em telas muito pequenas, empilha
+  @media (max-width: 768px) {
+    flex-direction: column;
+    aspect-ratio: auto;
   }
 }
 
-// ---- Imagem ----
-.imageWrap {
-  position: relative;
+// ---- Galeria (Esquerda/Fundo) ----
+.galleryArea {
+  top: 0;
+  left: 0;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: 100%;
+  z-index: 1;
   overflow: hidden;
   background: $color-surface;
 }
 
-.image {
+.mainImage {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
-
-  .card:hover & {
-    transform: scale(1.04);
-  }
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.imageFallback {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: $gradient-geometric;
-  color: $color-neon;
-  opacity: 0.5;
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  // Gradiente escurecendo a direita (para dar leitura ao painel) e base
+  background: linear-gradient(90deg, transparent 40%, rgba(17, 22, 20, 0.95) 100%),
+              linear-gradient(0deg, rgba(17, 22, 20, 0.8) 0%, transparent 40%);
 }
 
-// ---- Badge (ex: "Mais Vendido") ----
 .badge {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
+  top: 1.5rem;
+  left: 1.5rem;
   background: $color-gold;
   color: $color-bg-base;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.3rem 0.65rem;
+  padding: 0.4rem 0.8rem;
   border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
 }
 
-// ---- Capacidade pill ----
-.capacityPill {
+// Miniaturas e Pill de Capacidade sobre a imagem
+.thumbnailContainer {
   position: absolute;
-  bottom: 0.75rem;
-  left: 0.75rem;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 2;
+}
+
+.thumbnail {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  border: 2px solid $color-border;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: $color-neon;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.capacityPill {
+  margin-left: 0.5rem;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -78,37 +111,54 @@
   backdrop-filter: blur(8px);
   border: 1px solid $color-border;
   color: $color-text-secondary;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.3rem 0.7rem;
+  padding: 0.5rem 1rem;
   border-radius: 999px;
 
   span {
     color: $color-neon;
-    font-weight: 700;
+    font-weight: 800;
   }
 }
 
-// ---- Corpo do card ----
-.body {
-  padding: 1.25rem;
+// ---- Painel Lateral de Informações (1/3) ----
+.infoPanel {
+  position: relative;
+  z-index: 2;
+  margin-left: auto; // Empurra para a direita
+  width: 33.33%;     // Ocupa 1/3
+  min-width: 320px;
+  height: 100%;
+  
+  // Fundo diferenciado e contrastante usando as cores do sistema
+  background: rgba(22, 29, 25, 0.85); // $color-bg-deep levemente transparente
+  backdrop-filter: blur(16px);
+  border-left: 1px solid $color-border;
+  
+  padding: 2rem 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  flex: 1;
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    width: 100%;
+    height: auto;
+    border-left: none;
+    border-top: 1px solid $color-border;
+  }
 }
 
-// ---- Cabeçalho: ícone + título ----
+// ---- Cabeçalho ----
 .titleRow {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.75rem;
 }
 
 .typeIcon {
-  width: 36px;
-  height: 36px;
-  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -119,44 +169,38 @@
 }
 
 .title {
-  font-size: 1.05rem;
+  font-size: 1.25rem;
   font-weight: 800;
-  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: $color-text-primary;
 }
 
-// ---- Features (lista de bullets) ----
+// ---- Features ----
 .features {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
+  margin-bottom: auto; // Empurra os preços para baixo
 }
 
 .featureItem {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   color: $color-text-secondary;
-  line-height: 1.45;
+  line-height: 1.4;
 
   &::before {
     content: '◆';
     color: $color-neon;
-    font-size: 0.55rem;
-    margin-top: 4px;
-    flex-shrink: 0;
+    font-size: 0.6rem;
+    margin-top: 3px;
   }
 
-  strong {
+  // Destaque visual pedido na diretriz (negrito em palavras-chave)
+  strong, b {
     color: $color-text-primary;
-    font-weight: 600;
-  }
-
-  em {
-    font-style: normal;
-    color: $color-neon;
     font-weight: 700;
   }
 }
@@ -164,123 +208,96 @@
 // ---- Preços ----
 .prices {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
   gap: 0.5rem;
-  margin-top: auto;
 }
 
 .priceCard {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
-  padding: 0.65rem 0.4rem;
+  padding: 0.75rem 0.5rem;
   background: $color-price-card-bg;
   border: 1px solid $color-border;
   border-radius: var(--radius-sm);
-  transition: border-color 0.2s;
 
   &.featured {
     border-color: $color-neon;
-    background: rgba(109, 255, 26, 0.06);
+    background: $color-price-featured;
     position: relative;
 
-    &::after {
-      content: '★ MAIS VENDIDO';
+    &::before {
+      content: '';
       position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.55rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: $color-gold;
-      white-space: nowrap;
-      background: $color-card-bg;
-      padding: 0 4px;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: $color-neon-muted;
+      pointer-events: none;
     }
   }
 }
 
 .priceLabel {
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: $color-text-muted;
 }
 
 .priceValue {
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 800;
   color: $color-neon;
-  letter-spacing: -0.02em;
-  text-align: center;
 }
 
-.priceSub {
-  font-size: 0.62rem;
-  color: $color-text-muted;
-  text-align: center;
-}
-
-// ---- Benefícios ----
+// ---- Benefícios e CTA ----
 .benefits {
   display: flex;
-  gap: 0.6rem;
-  flex-wrap: wrap;
-  padding-top: 0.5rem;
+  gap: 0.5rem;
+  justify-content: space-between;
+  padding-top: 1rem;
   border-top: 1px solid $color-border;
-  margin-top: 0.5rem;
 }
 
 .benefitItem {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.25rem;
-  flex: 1;
-  min-width: 52px;
+  gap: 0.3rem;
 }
 
 .benefitIcon {
-  width: 32px;
-  height: 32px;
-  background: $color-neon;
+  width: 36px;
+  height: 36px;
+  background: $color-surface-raised;
+  border: 1px solid $color-border;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: $color-bg-base;
-  font-size: 0.8rem;
+  color: $color-neon;
 }
 
 .benefitLabel {
-  font-size: 0.62rem;
+  font-size: 0.65rem;
   color: $color-text-muted;
-  text-align: center;
-  line-height: 1.3;
 }
 
-// ---- CTA ----
 .cta {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
   width: 100%;
-  padding: 0.8rem;
+  padding: 1rem;
   border-radius: var(--radius-md);
   background: $color-neon;
   color: $color-bg-base;
-  font-size: 0.875rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  margin-top: 0.5rem;
-  transition: background 0.2s, transform 0.15s;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  transition: all 0.2s;
 
   &:hover {
     background: $color-neon-hover;
-    transform: translateY(-1px);
+    transform: scale(1.02);
   }
 }

@@ -231,13 +231,9 @@ export default function RoomPage({ room }: Props) {
 
             {/* CTAs */}
             <div className={s.ctaBlock}>
-              <a href="https://wa.me/559199999999" className={s.ctaPrimary} target="_blank" rel="noopener noreferrer">
-                Reservar agora — {currentPrice.value}
+              <a href="https://wa.me/559186159470" className={s.ctaPrimary} target="_blank" rel="noopener noreferrer">
+                Clique aqui para conversar com um de nossos vendedores
                 <IconArrow />
-              </a>
-              <a href="https://wa.me/559199999999" className={s.ctaSecondary} target="_blank" rel="noopener noreferrer">
-                <IconPhone />
-                Falar com a equipe antes
               </a>
             </div>
 

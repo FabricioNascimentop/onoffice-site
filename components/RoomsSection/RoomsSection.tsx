@@ -1,5 +1,6 @@
 import s from './RoomsSection.module.scss';
 import RoomCard, { RoomCardProps } from '../RoomCard/RoomCard';
+import RoomSlider from '../RoomSlider/RoomSlider'; // Importe o novo componente
 
 const BENEFITS_BASE = [
   { icon: '📶', label: 'Internet 300M' },
@@ -10,24 +11,24 @@ const BENEFITS_BASE = [
 
 const ROOMS: RoomCardProps[] = [
   {
-    title:    'Sala de Atendimento',
+    title: 'Sala de Atendimento',
     capacity: 4,
-    badge:    'Mais Vendido',
+    badge: 'Mais Vendido',
     features: [
       'Perfeita para <strong>atendimentos de saúde</strong> e <em>pequenas reuniões</em>',
       'TV, banheiro privativo e <strong>maca hospitalar</strong> (adicional)',
       'Localização nobre — Av. Gen. Deodoro, 1893',
     ],
     prices: [
-      { label: 'Avulso',        value: 'R$55/h'        },
-      { label: 'Pacote 5h',     value: 'R$50/h', sub: 'R$250 total' },
-      { label: 'Pacote 10h',    value: 'R$40/h', sub: 'R$400 total', featured: true },
+      { label: 'Avulso', value: 'R$55/h' },
+      { label: 'Pacote 5h', value: 'R$50/h', sub: 'R$250 total' },
+      { label: 'Pacote 10h', value: 'R$40/h', sub: 'R$400 total', featured: true },
     ],
     benefits: BENEFITS_BASE,
-    href:'sala-de-atendimento'
+    href: 'sala-de-atendimento'
   },
   {
-    title:    'Sala de Reunião',
+    title: 'Sala de Reunião',
     capacity: 12,
     features: [
       'Perfeita para <strong>reuniões corporativas</strong> e pequenas aulas em grupo',
@@ -35,15 +36,15 @@ const ROOMS: RoomCardProps[] = [
       'Localização nobre — Av. Gen. Deodoro, 1893',
     ],
     prices: [
-      { label: 'Avulso',     value: 'R$70/h'                       },
-      { label: 'Pacote 5h',  value: 'R$60/h', sub: 'R$300 total'  },
+      { label: 'Avulso', value: 'R$70/h' },
+      { label: 'Pacote 5h', value: 'R$60/h', sub: 'R$300 total' },
       { label: 'Pacote 10h', value: 'R$50/h', sub: 'R$500 total', featured: true },
     ],
     benefits: BENEFITS_BASE,
-    href:'sala-de-reuniao'
+    href: 'sala-de-reuniao'
   },
   {
-    title:    'Sala de Aula',
+    title: 'Sala de Aula',
     capacity: 27,
     features: [
       'Ideal para <strong>treinamentos corporativos</strong> e cursos de graduação',
@@ -51,15 +52,15 @@ const ROOMS: RoomCardProps[] = [
       '<em>Localização nobre</em> — Av. Gen. Deodoro, 1893',
     ],
     prices: [
-      { label: 'Avulso',     value: 'R$85/h'                       },
-      { label: 'Pacote 5h',  value: 'R$75/h', sub: 'R$375 total'  },
+      { label: 'Avulso', value: 'R$85/h' },
+      { label: 'Pacote 5h', value: 'R$75/h', sub: 'R$375 total' },
       { label: 'Pacote 10h', value: 'R$65/h', sub: 'R$650 total', featured: true },
     ],
     benefits: BENEFITS_BASE,
     href: 'sala-de-aula'
   },
   {
-    title:    'Segundo Andar',
+    title: 'Segundo Andar',
     capacity: 40,
     features: [
       'Perfeito para <strong>grandes treinamentos</strong> e eventos corporativos',
@@ -67,12 +68,12 @@ const ROOMS: RoomCardProps[] = [
       '<em>Localização nobre</em> — Av. Gen. Deodoro, 1893',
     ],
     prices: [
-      { label: 'Avulso',     value: 'R$130/h'                       },
-      { label: 'Pacote 5h',  value: 'R$115/h', sub: 'R$500 total'  },
-      { label: 'Pacote 10h', value: 'R$99/h',  sub: 'R$990 total', featured: true },
+      { label: 'Avulso', value: 'R$130/h' },
+      { label: 'Pacote 5h', value: 'R$115/h', sub: 'R$500 total' },
+      { label: 'Pacote 10h', value: 'R$99/h', sub: 'R$990 total', featured: true },
     ],
     benefits: BENEFITS_BASE,
-    href:'segundo-andar',
+    href: 'segundo-andar',
   },
 ];
 
@@ -94,12 +95,10 @@ export default function RoomsSection() {
             temos o ambiente perfeito para cada necessidade.
           </p>
         </header>
+      </div>
 
-        <div className={s.grid}>
-          {ROOMS.map(room => (
-            <RoomCard key={room.title} {...room} />
-          ))}
-        </div>
+      <div className={s.sliderContainer}>
+        <RoomSlider rooms={ROOMS} />
       </div>
     </section>
   );
